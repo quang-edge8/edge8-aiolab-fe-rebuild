@@ -1,0 +1,145 @@
+<!doctype html>
+<!--
+  PROTOTYPE — throwaway. Challenge page (real content from :3000 — "Complete Your AI Program Brief").
+  Chat + ACTIVITIES sidebar styled to match the current FE. The focus icon (top-right) navigates
+  back to the mission page and auto-opens the AI Buddy there. Open directly in a browser.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Complete Your AI Program Brief — Challenge (Prototype)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['"Source Sans 3"', '"Source Sans Pro"', 'Arial', 'sans-serif'] },
+        colors: { cblue: { DEFAULT: '#0056D2', dark: '#00419E', tint: '#EAF1FB' }, cink: '#0D0F12', cmute: '#5B6067', cnavy: '#0B1524' },
+      } },
+    };
+  </script>
+  <style> body { color: #0D0F12; } </style>
+</head>
+<body class="flex h-screen flex-col bg-white antialiased">
+
+  <!-- ============ TOP BAR (breadcrumb) ============ -->
+  <header class="flex h-14 shrink-0 items-center gap-3 border-b border-neutral-200 px-6 text-sm">
+    <a href="home.html" class="font-semibold text-cmute hover:text-cblue">AI Officer</a>
+    <span class="text-neutral-300">›</span>
+    <a href="mission.html" class="font-semibold text-cmute hover:text-cblue">AI Program Planning</a>
+    <span class="text-neutral-300">›</span>
+    <span class="font-semibold text-cink">Challenge 1: Complete Your AI Program Brief</span>
+  </header>
+
+  <!-- ============ BODY: chat (left) + activities sidebar (right) ============ -->
+  <div class="flex min-h-0 flex-1">
+
+    <!-- CHAT COLUMN -->
+    <section class="flex min-w-0 flex-1 flex-col">
+      <!-- toolbar: title + focus icon (back to mission, opens AI Buddy) -->
+      <div class="flex items-center gap-4 px-8 pt-6">
+        <h1 class="flex-1 text-2xl font-semibold">Complete Your AI Program Brief</h1>
+        <button id="focusBtn" title="Focus mode — back to mission"
+          class="grid h-9 w-9 place-items-center rounded-lg border border-neutral-300 text-neutral-600 hover:bg-neutral-50">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+      </div>
+
+      <!-- messages -->
+      <div id="chat" class="mx-auto min-h-0 w-full max-w-3xl flex-1 space-y-6 overflow-y-auto px-8 py-6">
+        <!-- user -->
+        <div class="ml-auto max-w-[75%] rounded-2xl bg-cblue-tint px-4 py-2.5 text-[15px]">yes</div>
+
+        <!-- AI feedback panel -->
+        <div class="rounded-2xl bg-neutral-50 px-6 py-5 text-[15px] leading-relaxed">
+          <ul class="list-disc space-y-3 pl-5">
+            <li><b>FAST goal with a specific, ambitious target and stated ROI:</b> a 75% cut in review time, queue down from 2.5 hours to under 15 minutes, with a 27-day payback and a built-in fallback — risk-aware, not wishful.</li>
+            <li><b>Brief coherence:</b> all five sections are present and built from your own words and numbers, each decision tracing back to your real stack and team constraints.</li>
+          </ul>
+
+          <h3 class="mt-6 text-lg font-semibold">2. Areas for Improvement</h3>
+          <p class="mt-1 italic text-neutral-600">Strong performance across all criteria — minor polish recommended.</p>
+
+          <h3 class="mt-6 text-lg font-semibold">Suggestions for Next Revision</h3>
+          <ul class="mt-1 list-disc pl-5">
+            <li><b>Roadmap completeness:</b> add one sentence to each milestone stating the go/no-go criteria — what exactly triggers moving to the next phase versus pausing.</li>
+          </ul>
+
+          <h3 class="mt-6 text-lg font-semibold">Next Steps</h3>
+          <p class="mt-1"><b>Excellent work!</b> You've achieved a passing score (80%+). You may refine further for an even stronger submission, or proceed to the next challenge. What would you like to do?</p>
+
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href="mission.html" class="rounded-lg bg-cnavy px-4 py-2 text-sm font-semibold text-white hover:opacity-90">Next challenge →</a>
+            <button class="rounded-lg border border-neutral-300 px-4 py-2 text-sm font-semibold hover:bg-neutral-50">Ask a question</button>
+            <button class="rounded-lg border border-neutral-300 px-4 py-2 text-sm font-semibold hover:bg-neutral-50">Retake mission</button>
+          </div>
+          <div class="mt-4 flex items-center gap-4 text-neutral-400">
+            <button title="Copy" class="hover:text-neutral-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            <button title="Regenerate" class="hover:text-neutral-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 11a8 8 0 1 0-1 5"/><path d="M20 5v6h-6"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- input -->
+      <div class="mx-auto w-full max-w-3xl shrink-0 px-8 pb-6">
+        <div class="flex items-center gap-3 rounded-2xl border border-neutral-300 px-5 py-3 shadow-sm">
+          <button class="text-neutral-400 hover:text-neutral-600" title="Attach">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.5 12.5 21a5 5 0 0 1-7-7l8.5-8.5a3.5 3.5 0 0 1 5 5L10.5 19a2 2 0 0 1-3-3l8-8"/></svg>
+          </button>
+          <input placeholder="Ask Buddy anything…" class="flex-1 text-[15px] outline-none" />
+          <button class="text-neutral-400 hover:text-neutral-600" title="Voice">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg>
+          </button>
+          <button class="grid h-9 w-9 place-items-center rounded-full bg-cblue text-white" title="Send">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITIES SIDEBAR (timeline) -->
+    <aside class="w-80 shrink-0 overflow-y-auto border-l border-neutral-200 px-5 py-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2 font-semibold">
+          <svg class="h-5 w-5 text-neutral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6.8C10.4 5.7 7.7 5.2 4.5 5.4V18c3.2-.2 5.9.3 7.5 1.4 1.6-1.1 4.3-1.6 7.5-1.4V5.4c-3.2-.2-5.9.3-7.5 1.4z"/><path d="M12 6.8V19.4"/></svg>
+          ACTIVITIES
+        </div>
+        <span class="text-sm font-semibold text-cblue">100%</span>
+      </div>
+
+      <div class="relative mt-6">
+        <div class="absolute left-[11px] top-3 bottom-3 w-0.5 bg-green-200"></div>
+        <ul id="activityList" class="relative space-y-6 text-sm"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Activities (real from :3000 — all Done, 100%)
+    const ACTIVITIES = [
+      { n: 1, name: 'Warmup', done: true },
+      { n: 2, name: "Map Your Team's AI Opportunities", done: true },
+      { n: 3, name: 'Pick One Opportunity', done: true },
+      { n: 4, name: 'Plan the 5Ds', done: true },
+      { n: 5, name: 'Build the 5Ds AI Program Brief', done: true },
+    ];
+    const check = '<span class="relative z-10 grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 border-green-500 bg-white text-green-500"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4 4 10-10"/></svg></span>';
+    const dot = '<span class="relative z-10 grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 border-neutral-300 bg-white"></span>';
+    document.getElementById('activityList').innerHTML = ACTIVITIES.map(a => `
+      <li class="flex items-start gap-3">
+        ${a.done ? check : dot}
+        <div class="flex-1 pt-0.5 ${a.done ? 'text-neutral-400 line-through' : 'text-cink'}">
+          <span class="font-semibold">Activity ${a.n}:</span> ${a.name}
+        </div>
+        ${a.done ? '<span class="shrink-0 rounded-full bg-green-50 px-2.5 py-0.5 text-xs font-semibold text-green-700">Done</span>' : ''}
+      </li>`).join('');
+
+    // Focus mode icon → go back to the mission page, with AI Buddy auto-opening there.
+    document.getElementById('focusBtn').addEventListener('click', () => {
+      window.location.href = 'mission.html?buddy=1';
+    });
+  </script>
+</body>
+</html>
