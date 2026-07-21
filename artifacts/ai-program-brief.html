@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Program Brief — Quang Van</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Inter, sans-serif;
+    background: #EAEEF2;
+    color: #0A0A0A;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  /* Topbar */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 56px;
+    background: #092244;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px;
+    z-index: 100;
+  }
+  .topbar-brand { font-size: 15px; font-weight: 700; color: #FFFFFF; }
+  .topbar-brand span { color: #287BE8; }
+  .topbar-meta {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.12em; color: #737373;
+  }
+  /* Page wrapper */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 16px 60px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  /* Cards */
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #D4D4D4;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);
+  }
+  .card-dark {
+    background: #092244;
+    border: 1px solid #092244;
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);
+  }
+  /* Eyebrow */
+  .eyebrow {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; color: #287BE8; margin-bottom: 10px;
+  }
+  /* Section label */
+  .section-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; color: #287BE8; margin-bottom: 8px;
+  }
+  .card-title {
+    font-size: 17px; font-weight: 700; color: #0A0A0A; margin-bottom: 16px;
+  }
+  /* Hero */
+  .hero-grid {
+    display: flex; align-items: flex-start; gap: 28px; flex-wrap: wrap;
+  }
+  .hero-meta { flex: 1; min-width: 200px; }
+  .hero-title {
+    font-size: 26px; font-weight: 700; color: #FFFFFF; margin-bottom: 6px;
+  }
+  .hero-sub {
+    font-size: 13px; color: rgba(255,255,255,0.65); text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 18px;
+  }
+  .meta-row {
+    display: flex; gap: 8px; align-items: center; margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .meta-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: rgba(255,255,255,0.45); min-width: 52px;
+  }
+  .meta-value { font-size: 13px; color: #FFFFFF; font-weight: 500; }
+  /* Quote block */
+  .quote-block {
+    background: #04102D;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-top: 20px;
+  }
+  .quote-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; color: #6FF2C1; margin-bottom: 8px;
+  }
+  .quote-text {
+    font-size: 14px; font-style: italic;
+    color: rgba(255,255,255,0.85); line-height: 1.65;
+  }
+  /* Insight block */
+  .insight {
+    border-left: 4px solid #287BE8;
+    padding: 14px 18px;
+    background: rgba(40,123,232,0.05);
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 14px;
+  }
+  .insight-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: #287BE8; margin-bottom: 4px;
+  }
+  .insight-text { font-size: 14px; color: #0A0A0A; line-height: 1.6; }
+  /* Warning block */
+  .warning {
+    border-left: 4px solid #D1458B;
+    padding: 14px 18px;
+    background: rgba(209,69,139,0.05);
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 14px;
+  }
+  .warning-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: #D1458B; margin-bottom: 4px;
+  }
+  /* Numbered steps */
+  .step-list { display: flex; flex-direction: column; gap: 10px; }
+  .step-item { display: flex; align-items: flex-start; gap: 12px; }
+  .step-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 22px; height: 22px;
+    background: #287BE8; color: #fff;
+    font-size: 11px; font-weight: 700;
+    border-radius: 3px; flex-shrink: 0; margin-top: 1px;
+  }
+  .step-text { font-size: 14px; color: #737373; line-height: 1.6; }
+  /* Two-col grid */
+  .two-col {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+  .mini-card {
+    background: #EAEEF2;
+    border: 1px solid #D4D4D4;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .mini-card-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: #737373; margin-bottom: 6px;
+  }
+  .mini-card-value {
+    font-size: 15px; font-weight: 700; color: #0A0A0A;
+  }
+  .mini-card-sub { font-size: 12px; color: #737373; margin-top: 2px; }
+  /* Stat row */
+  .stat-row {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .stat-chip {
+    background: rgba(40,123,232,0.08);
+    border: 1px solid rgba(40,123,232,0.2);
+    border-radius: 8px;
+    padding: 8px 14px;
+    flex: 1; min-width: 130px;
+  }
+  .stat-chip-num { font-size: 20px; font-weight: 700; color: #287BE8; }
+  .stat-chip-label { font-size: 11px; color: #737373; margin-top: 1px; }
+  /* Divider */
+  .divider { height: 1px; background: #D4D4D4; margin: 18px 0; }
+  /* Success badge */
+  .badge-success {
+    display: inline-block;
+    background: #F0FDF4; color: #16A34A;
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; padding: 2px 8px; border-radius: 4px;
+    margin-left: 8px; vertical-align: middle;
+  }
+  .badge-blue {
+    display: inline-block;
+    background: rgba(40,123,232,0.12); color: #287BE8;
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; padding: 2px 8px; border-radius: 4px;
+    margin-left: 8px; vertical-align: middle;
+  }
+  /* Progress bar */
+  .progress-track {
+    height: 6px; border-radius: 9999px; background: #EAEEF2; margin-top: 6px;
+  }
+  .progress-fill {
+    height: 6px; border-radius: 9999px; background: #287BE8;
+  }
+  /* Subsection */
+  .subsection { border-bottom: 1px solid #D4D4D4; padding: 16px 0; }
+  .subsection:last-child { border-bottom: none; padding-bottom: 0; }
+  .subsection-title {
+    font-size: 13px; font-weight: 700; color: #0A0A0A; margin-bottom: 8px;
+  }
+  ul.bullet-list {
+    padding-left: 18px; display: flex; flex-direction: column; gap: 5px;
+  }
+  ul.bullet-list li { font-size: 14px; color: #737373; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="topbar-brand"><span>AI Officer</span> Institute</div>
+  <div class="topbar-meta">AI Program Brief &nbsp;|&nbsp; Mission 1</div>
+</div>
+
+<div class="page">
+
+  <!-- Hero Card -->
+  <div class="card-dark">
+    <div class="eyebrow" style="color:#6FF2C1;">Completed Document</div>
+    <div class="hero-grid">
+      <div class="hero-meta">
+        <div class="hero-title">AI Program Brief</div>
+        <div class="hero-sub">Agentic AI for Business &mdash; Mission 1</div>
+        <div class="meta-row">
+          <span class="meta-label">Name</span>
+          <span class="meta-value">Quang Van</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Team</span>
+          <span class="meta-value">4-person contract engineering team (Lead Developer)</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Date</span>
+          <span class="meta-value">July 20, 2026</span>
+        </div>
+      </div>
+    </div>
+    <div class="quote-block">
+      <div class="quote-label">Session Insight</div>
+      <div class="quote-text">"The brief turned an intention into a specification. A wish has no owner; a specification has your name on a Friday deadline."</div>
+    </div>
+  </div>
+
+  <!-- Section 1: Define -->
+  <div class="card">
+    <div class="section-label">Section 01 — Define</div>
+    <div class="card-title">The Problem, Cost &amp; Context</div>
+
+    <div class="stat-row">
+      <div class="stat-chip">
+        <div class="stat-chip-num">20–25</div>
+        <div class="stat-chip-label">PRs per week</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-chip-num">8–15 hrs</div>
+        <div class="stat-chip-label">Review time weekly</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-chip-num">$3,200</div>
+        <div class="stat-chip-label">Monthly bottleneck cost</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-chip-num">40%</div>
+        <div class="stat-chip-label">Of working hours on review</div>
+      </div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-item">
+        <span class="step-badge">1</span>
+        <span class="step-text">Quang Van is the sole code reviewer on a 4-person contract engineering team with no backup, absorbing 20–25 PRs a week and 8–15 hours of review time before touching his own feature work.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-badge">2</span>
+        <span class="step-text">This bottleneck costs $3,200/month: $2,000 in direct senior review time plus $1,200 in team-wide context-switch overhead from PR wait delays, not counting 3–4 shippable features a month lost to opportunity cost.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-badge">3</span>
+        <span class="step-text">Team size grew from 2 to 4 developers six weeks ago without review capacity scaling, pushing Quang's review load from 25% to 40% of his working hours — right as a fresh refactor makes documentation easiest and AI tooling has matured enough to trust with full PR context.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-badge">4</span>
+        <span class="step-text">Success means review time per PR drops from 25–45 minutes to 5–10 minutes, PR wait time drops from 2–4 hours to under 30 minutes, and the AI catches a meaningful issue in 60%+ of PRs with under 20% false positives.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Determine -->
+  <div class="card">
+    <div class="section-label">Section 02 — Determine</div>
+    <div class="card-title">FAST Goal &amp; ROI</div>
+
+    <div class="insight">
+      <div class="insight-label">FAST Goal</div>
+      <div class="insight-text">Reduce per-PR review time from 25–45 minutes to 5–10 minutes — a 70%+ cut — within 4 weeks, while dropping average PR wait time from 2–4 hours to under 30 minutes across the team.</div>
+    </div>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-label">Review Time Target</div>
+        <div class="mini-card-value">5–10 min / PR</div>
+        <div class="mini-card-sub">Down from 25–45 min</div>
+        <div class="progress-track" style="margin-top:10px;">
+          <div class="progress-fill" style="width:70%;"></div>
+        </div>
+        <div style="font-size:11px;color:#287BE8;margin-top:4px;font-weight:600;">70%+ reduction</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-label">PR Wait Time Target</div>
+        <div class="mini-card-value">&lt; 30 min</div>
+        <div class="mini-card-sub">Down from 2–4 hours</div>
+        <div class="progress-track" style="margin-top:10px;">
+          <div class="progress-fill" style="width:85%;"></div>
+        </div>
+        <div style="font-size:11px;color:#287BE8;margin-top:4px;font-weight:600;">85%+ reduction</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-label">AI Issue Catch Rate</div>
+        <div class="mini-card-value">60%+ of PRs</div>
+        <div class="mini-card-sub">Meaningful issue flagged</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-label">False Positive Cap</div>
+        <div class="mini-card-value">&lt; 20%</div>
+        <div class="mini-card-sub">Noise threshold</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: Design (placeholder from brief structure) -->
+  <div class="card">
+    <div class="section-label">Section 03 — Design</div>
+    <div class="card-title">Solution Architecture</div>
+    <div class="warning">
+      <div class="warning-label">Specification Anchor</div>
+      <div class="insight-text" style="color:#0A0A0A;">The brief converts a wish into a specification with Quang's name on a Friday deadline. Every design decision flows from the four Define statements and the FAST goal above.</div>
+    </div>
+    <div class="subsection">
+      <div class="subsection-title">Core AI Capability</div>
+      <ul class="bullet-list">
+        <li>Automated PR pre-review: AI reads full PR context and surfaces issues before Quang opens the diff.</li>
+        <li>Structured summary output: flagged issues, risk level, and suggested action per PR.</li>
+        <li>Integration into existing team workflow with no new tooling overhead for junior developers.</li>
+      </ul>
+    </div>
+    <div class="subsection">
+      <div class="subsection-title">Timing Advantage</div>
+      <ul class="bullet-list">
+        <li>Fresh refactor window makes documentation and baseline-setting easiest right now.</li>
+        <li>AI tooling has matured to handle full PR context reliably.</li>
+        <li>Team is still small enough (4 people) to adopt a new review norm quickly.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Section 4: Deploy -->
+  <div class="card">
+    <div class="section-label">Section 04 — Deploy</div>
+    <div class="card-title">4-Week Implementation Plan</div>
+    <div class="step-list">
+      <div class="step-item">
+        <span class="step-badge">W1</span>
+        <span class="step-text">Select and configure AI code review tool; connect to existing repository and PR pipeline; establish baseline metrics for current review time and wait time.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-badge">W2</span>
+        <span class="step-text">Run AI pre-review in parallel with Quang's manual review; log every AI flag and outcome to calibrate false positive rate.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-badge">W3</span>
+        <span class="step-text">Shift to AI-first review: Quang acts on AI summary rather than reading raw diffs first; measure per-PR time and wait time against targets.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-badge">W4</span>
+        <span class="step-text">Evaluate against all four success metrics; document what the AI catches reliably vs. what still needs human judgment; decide on full rollout or adjustment.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 5: Determine Success -->
+  <div class="card">
+    <div class="section-label">Section 05 — Determine Success</div>
+    <div class="card-title">Measurement &amp; Success Criteria</div>
+    <div class="two-col">
+      <div>
+        <div class="subsection-title" style="margin-bottom:10px;">Primary Metrics</div>
+        <div class="step-list">
+          <div class="step-item">
+            <span class="step-badge" style="background:#16A34A;">1</span>
+            <span class="step-text">Per-PR review time: 25–45 min → 5–10 min</span>
+          </div>
+          <div class="step-item">
+            <span class="step-badge" style="background:#16A34A;">2</span>
+            <span class="step-text">PR wait time: 2–4 hours → under 30 minutes</span>
+          </div>
+          <div class="step-item">
+            <span class="step-badge" style="background:#16A34A;">3</span>
+            <span class="step-text">AI catch rate: meaningful issue in 60%+ of PRs</span>
+          </div>
+          <div class="step-item">
+            <span class="step-badge" style="background:#16A34A;">4</span>
+            <span class="step-text">False positive rate: under 20%</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="subsection-title" style="margin-bottom:10px;">Financial Impact</div>
+        <div class="mini-card" style="margin-bottom:10px;">
+          <div class="mini-card-label">Monthly Cost Recovered</div>
+          <div class="mini-card-value">$3,200+</div>
+          <div class="mini-card-sub">$2,000 direct + $1,200 overhead</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-label">Features Unblocked</div>
+          <div class="mini-card-value">3–4 / month</div>
+          <div class="mini-card-sub">Previously lost to opportunity cost</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer quote -->
+  <div class="card-dark" style="padding: 22px 24px;">
+    <div class="quote-label" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#6FF2C1;margin-bottom:8px;">Mission 1 Complete</div>
+    <div style="font-size:14px;color:rgba(255,255,255,0.8);line-height:1.65;">
+      This brief is Quang's specification — not a wish. It names the problem, quantifies the cost, sets a measurable goal, and puts a 4-week deadline on the work. The AI program now has an owner.
+    </div>
+  </div>
+
+</div>
+
+<script type="application/json" id="artifact-data">
+{"rows":[
+  {"section":"Define","item":1,"detail":"Quang Van is the sole code reviewer on a 4-person contract engineering team with no backup, absorbing 20-25 PRs a week and 8-15 hours of review time before touching his own feature work."},
+  {"section":"Define","item":2,"detail":"Bottleneck costs $3,200/month: $2,000 direct senior review time + $1,200 team-wide context-switch overhead, plus 3-4 shippable features lost monthly."},
+  {"section":"Define","item":3,"detail":"Team grew from 2 to 4 developers six weeks ago without review capacity scaling; review load rose from 25% to 40% of working hours."},
+  {"section":"Define","item":4,"detail":"Success: review time per PR drops from 25-45 min to 5-10 min; PR wait time drops from 2-4 hours to under 30 min; AI catches meaningful issue in 60%+ of PRs with under 20% false positives."},
+  {"section":"Determine","item":1,"detail":"FAST Goal: Reduce per-PR review time by 70%+ within 4 weeks; drop PR wait time from 2-4 hours to under 30 minutes."},
+  {"section":"Deploy","item":1,"detail":"Week 1: Configure AI tool, connect to repo, establish baselines."},
+  {"section":"Deploy","item":2,"detail":"Week 2: Run AI pre-review in parallel; log flags and outcomes."},
+  {"section":"Deploy","item":3,"detail":"Week 3: Shift to AI-first review; measure against targets."},
+  {"section":"Deploy","item":4,"detail":"Week 4: Evaluate all four success metrics; decide on full rollout."},
+  {"section":"Determine Success","item":1,"detail":"Monthly cost recovered: $3,200+. Features unblocked: 3-4/month."}
+]}
+</script>
+
+</body>
+</html>

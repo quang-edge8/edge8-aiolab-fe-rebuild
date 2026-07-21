@@ -1,0 +1,420 @@
+<!doctype html>
+<!--
+  PROTOTYPE — throwaway. Textbook / reference document for the "AI Program Planning" mission.
+  Self-contained: text + inline CSS only, no JS/behavior and no external assets except the
+  Google "Inter" font (CDN). Safe to delete the old "..._files" folder.
+  Content extracted from the captured AI Officer artifact ("Build the 5Ds AI Program Brief").
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Build the 5Ds AI Program Brief — Textbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Inter, sans-serif;
+    background: #EAEEF2;
+    color: #0A0A0A;
+    min-height: 100vh;
+  }
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 56px;
+    background: #092244;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px;
+    z-index: 100;
+  }
+  .topbar-brand { font-size: 15px; font-weight: 700; color: #FFFFFF; text-decoration: none; }
+  .topbar-brand span { color: #287BE8; }
+  .topbar-meta { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: #737373; }
+  .topbar-back {
+    font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.7);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .topbar-back:hover { color: #FFFFFF; }
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 16px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Page header */
+  .page-header { padding: 8px 0 4px; }
+  .eyebrow {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: #287BE8; font-weight: 700; margin-bottom: 8px;
+  }
+  .page-title { font-size: 26px; font-weight: 700; color: #0A0A0A; margin-bottom: 6px; }
+  .page-meta { font-size: 14px; color: #737373; }
+
+  /* Hero dark card */
+  .hero-card {
+    background: #092244;
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .hero-icon {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: rgba(111,242,193,0.12);
+    border: 3px solid #6FF2C1;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 28px;
+  }
+  .hero-text { flex: 1; min-width: 200px; }
+  .hero-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: #6FF2C1; font-weight: 700; margin-bottom: 8px;
+  }
+  .hero-title { font-size: 22px; font-weight: 700; color: #FFFFFF; margin-bottom: 8px; }
+  .hero-sub { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+  /* Stat pills */
+  .stat-row {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 10px 16px;
+    min-width: 120px;
+  }
+  .stat-pill-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+  .stat-pill-value { font-size: 18px; font-weight: 700; color: #6FF2C1; }
+  .stat-pill-sub { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+  /* Section cards */
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #D4D4D4;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);
+  }
+  .section-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: #287BE8; font-weight: 700; margin-bottom: 12px;
+  }
+  .card-title { font-size: 17px; font-weight: 700; color: #0A0A0A; margin-bottom: 16px; }
+
+  /* Insight block */
+  .insight-block {
+    border-left: 4px solid #287BE8;
+    padding: 14px 18px;
+    background: rgba(40,123,232,0.05);
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: #0A0A0A;
+    line-height: 1.65;
+  }
+  .insight-block strong { color: #092244; }
+
+  /* Watch block */
+  .watch-block {
+    border-left: 4px solid #D1458B;
+    padding: 14px 18px;
+    background: rgba(209,69,139,0.05);
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    color: #0A0A0A;
+    line-height: 1.65;
+    margin-top: 14px;
+  }
+
+  /* Dark quote block */
+  .quote-block {
+    background: #092244;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 14px;
+  }
+  .quote-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: #6FF2C1; font-weight: 700; margin-bottom: 8px;
+  }
+  .quote-body { font-size: 14px; color: rgba(255,255,255,0.85); font-style: italic; line-height: 1.65; }
+
+  /* Two-col grid */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+  .mini-card {
+    background: #EAEEF2;
+    border: 1px solid #D4D4D4;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .mini-card-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: #737373; font-weight: 700; margin-bottom: 6px; }
+  .mini-card-value { font-size: 14px; color: #0A0A0A; font-weight: 600; line-height: 1.5; }
+  .mini-card-sub { font-size: 12px; color: #737373; margin-top: 4px; line-height: 1.5; }
+
+  /* Numbered step list */
+  .step-list { display: flex; flex-direction: column; gap: 10px; }
+  .step-item { display: flex; align-items: flex-start; gap: 12px; }
+  .step-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 22px; height: 22px;
+    background: #287BE8; color: #fff;
+    font-size: 11px; font-weight: 700;
+    border-radius: 3px; flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-text { font-size: 14px; color: #737373; line-height: 1.6; }
+  .step-text strong { color: #0A0A0A; }
+
+  /* Progress bar */
+  .progress-wrap { margin-top: 10px; }
+  .progress-label-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .progress-label { font-size: 12px; color: #737373; }
+  .progress-value { font-size: 12px; font-weight: 700; color: #287BE8; }
+  .progress-track {
+    height: 6px; border-radius: 9999px; background: #EAEEF2; overflow: hidden;
+  }
+  .progress-fill { height: 100%; border-radius: 9999px; background: #287BE8; }
+
+  /* Transformation callout */
+  .transform-card {
+    background: #04102D;
+    border-radius: 16px;
+    padding: 28px 32px;
+  }
+  .transform-title { font-size: 16px; font-weight: 700; color: #FFFFFF; margin-bottom: 14px; }
+  .transform-list { display: flex; flex-direction: column; gap: 8px; }
+  .transform-item { display: flex; align-items: flex-start; gap: 10px; }
+  .transform-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #6FF2C1; flex-shrink: 0; margin-top: 5px;
+  }
+  .transform-text { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; }
+
+  /* Footer note */
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: #737373;
+    padding: 8px 0 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <a class="topbar-brand" href="mission.html"><span>AI Officer</span> Institute</a>
+  <div class="topbar-meta">Build the 5Ds AI Program Brief &nbsp;|&nbsp; Mission 1</div>
+</div>
+
+<div class="content">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="eyebrow">Agentic AI for Business &mdash; Mission 1</div>
+    <div class="page-title">AI Program Brief</div>
+    <div class="page-meta">Quan Van &nbsp;&bull;&nbsp; Engineering Team &nbsp;&bull;&nbsp; July 20, 2026</div>
+  </div>
+
+  <!-- Hero Card -->
+  <div class="hero-card">
+    <div class="hero-icon">🤖</div>
+    <div class="hero-text">
+      <div class="hero-label">All Six Sections Locked In</div>
+      <div class="hero-title">Automated PR Code Review</div>
+      <div class="hero-sub">From a wish for an AI teammate to a written program someone else could execute without you in the room. That is the actual gap between "I want an AI teammate" and "I have an AI program."</div>
+      <div class="stat-row">
+        <div class="stat-pill">
+          <div class="stat-pill-label">Monthly Cost</div>
+          <div class="stat-pill-value">$2–3K</div>
+          <div class="stat-pill-sub">in review time</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-label">Improvement Target</div>
+          <div class="stat-pill-value">70%</div>
+          <div class="stat-pill-sub">time reduction</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-label">Daily PRs</div>
+          <div class="stat-pill-value">4–5</div>
+          <div class="stat-pill-sub">reviewed by Quan</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-label">Risk Rate</div>
+          <div class="stat-pill-value">70–80%</div>
+          <div class="stat-pill-sub">PRs with issues</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 1: Define -->
+  <div class="card">
+    <div class="section-label">Section 01 &mdash; Define</div>
+    <div class="card-title">The Problem Worth Solving</div>
+    <div class="insight-block">
+      <strong>Quan Van, lead developer,</strong> reviews 4–5 PRs daily. Team growth and AI coding tools have pushed both volume and risk up, consuming <strong>2–3 hours per day</strong> — roughly <strong>$2,000–$3,000/month</strong> in review time.
+    </div>
+    <div class="insight-block">
+      In a sample of his last 20 PRs, <strong>70–80% contained at least one non-obvious issue</strong>, showing real risk hiding in manual review today.
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label-row">
+        <span class="progress-label">Target: Review time per PR</span>
+        <span class="progress-value">20–45 min → 5–10 min</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width: 70%;"></div></div>
+    </div>
+    <div class="watch-block">
+      <strong>Validation method:</strong> A 2-week parallel run (manual + AI side by side) to confirm real catch rate before scaling trust.
+    </div>
+  </div>
+
+  <!-- Section 2: Data -->
+  <div class="card">
+    <div class="section-label">Section 02 &mdash; Data</div>
+    <div class="card-title">What the AI Reads and Produces</div>
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-label">Inputs</div>
+        <div class="mini-card-value">PR diffs &amp; code changes</div>
+        <div class="mini-card-sub">Commit history, linked ticket context, team coding standards and style guides</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-label">Outputs</div>
+        <div class="mini-card-value">Structured review report</div>
+        <div class="mini-card-sub">Flagged issues by severity, suggested fixes, confidence score per finding</div>
+      </div>
+    </div>
+    <div class="quote-block">
+      <div class="quote-label">Data Map Summary</div>
+      <div class="quote-body">"A full data map naming exactly what the AI reads and produces — so anyone on the team knows what goes in and what comes out."</div>
+    </div>
+  </div>
+
+  <!-- Section 3: Workflow -->
+  <div class="card">
+    <div class="section-label">Section 03 &mdash; Workflow</div>
+    <div class="card-title">A Process Anyone Could Follow</div>
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-badge">1</div>
+        <div class="step-text"><strong>PR Submitted</strong> — Developer opens a pull request; system triggers automated intake.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-badge">2</div>
+        <div class="step-text"><strong>AI Pre-Review</strong> — AI reads the diff against coding standards and flags issues by severity.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-badge">3</div>
+        <div class="step-text"><strong>Report Delivered</strong> — Structured report with flagged items and suggested fixes sent to Quan.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-badge">4</div>
+        <div class="step-text"><strong>Human Decision</strong> — Quan reviews AI findings, approves, requests changes, or escalates edge cases.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-badge">5</div>
+        <div class="step-text"><strong>Parallel Run Logging</strong> — During the 2-week validation, both manual and AI results are logged for comparison.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: Deployment -->
+  <div class="card">
+    <div class="section-label">Section 04 &mdash; Deployment</div>
+    <div class="card-title">First Move Already Scheduled</div>
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-label">Phase 1</div>
+        <div class="mini-card-value">2-Week Parallel Run</div>
+        <div class="mini-card-sub">Manual + AI side by side. Confirm catch rate before scaling trust. First move scheduled.</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-label">Phase 2</div>
+        <div class="mini-card-value">Scaled Rollout</div>
+        <div class="mini-card-sub">Full team adoption once parallel run validates the 70% time reduction target.</div>
+      </div>
+    </div>
+    <div class="insight-block" style="margin-top: 14px;">
+      <strong>Deployment principle:</strong> Trust is earned through evidence, not assumption. The parallel run is the gate before full handoff.
+    </div>
+  </div>
+
+  <!-- Section 5: ROI -->
+  <div class="card">
+    <div class="section-label">Section 05 &mdash; ROI</div>
+    <div class="card-title">A Number You Can Defend</div>
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-label">Current Cost</div>
+        <div class="mini-card-value">$2,000–$3,000/month</div>
+        <div class="mini-card-sub">Quan&#39;s review time at current volume</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-label">Target Savings</div>
+        <div class="mini-card-value">70% reduction</div>
+        <div class="mini-card-sub">~$1,400–$2,100/month recovered</div>
+      </div>
+    </div>
+    <div class="progress-wrap" style="margin-top: 14px;">
+      <div class="progress-label-row">
+        <span class="progress-label">ROI Confidence</span>
+        <span class="progress-value">Validated by parallel run</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width: 85%;"></div></div>
+    </div>
+    <div class="watch-block">
+      <strong>Why this number holds:</strong> It is grounded in a real sample of 20 PRs, actual time-per-review data, and a validation method that confirms catch rate before claiming savings.
+    </div>
+  </div>
+
+  <!-- Section 6: Transformation -->
+  <div class="transform-card">
+    <div class="section-label" style="color: #6FF2C1;">Section 06 &mdash; What You&#39;re Holding Now</div>
+    <div class="transform-title">From Wish to Plan: The Transformation</div>
+    <div class="transform-list">
+      <div class="transform-item">
+        <div class="transform-dot"></div>
+        <div class="transform-text">A written AI program with your name on it</div>
+      </div>
+      <div class="transform-item">
+        <div class="transform-dot"></div>
+        <div class="transform-text">A problem someone would fund — validated at $2,000–$3,000/month</div>
+      </div>
+      <div class="transform-item">
+        <div class="transform-dot"></div>
+        <div class="transform-text">A data map naming exactly what the AI reads and produces</div>
+      </div>
+      <div class="transform-item">
+        <div class="transform-dot"></div>
+        <div class="transform-text">A workflow anyone on your team could follow start to finish</div>
+      </div>
+      <div class="transform-item">
+        <div class="transform-dot"></div>
+        <div class="transform-text">A 70% improvement target with real ROI behind it</div>
+      </div>
+      <div class="transform-item">
+        <div class="transform-dot"></div>
+        <div class="transform-text">A deployment plan with a first move already scheduled</div>
+      </div>
+    </div>
+    <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1);">
+      <div style="font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.65;">Most leaders at your company do not have this. You went from a wish to a plan someone else could execute without you in the room.</div>
+    </div>
+  </div>
+
+  <div class="footer-note">AI Officer Institute &nbsp;&bull;&nbsp; Agentic AI for Business &nbsp;&bull;&nbsp; Mission 1: AI Program Planning &nbsp;&bull;&nbsp; July 2026</div>
+
+</div>
+</body>
+</html>

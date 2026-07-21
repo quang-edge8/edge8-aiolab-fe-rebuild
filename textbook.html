@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission 1: AI Program Planning · Agentic AI for Business</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #04102D;
+  --light-gray: #EAEEF2;
+  --white: #FFFFFF;
+  --blue: #287BE8;
+  --magenta: #D1458B;
+  --mint: #6FF2C1;
+  --yellow: #E8B228;
+  --text-primary: #1a1f36;
+  --text-secondary: #4a5068;
+  --text-muted: #6b7194;
+  --border: #d8dce8;
+  --surface: #f4f6fa;
+  --card-bg: #ffffff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text-primary); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+.main { max-width: 760px; margin: 0 auto; padding: 56px 32px 80px; }
+
+.book-label { font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+h1 { font-size: 36px; font-weight: 700; line-height: 1.15; color: var(--text-primary); margin-bottom: 10px; letter-spacing: -0.6px; }
+.chapter-sub { font-size: 16px; color: var(--text-muted); margin-bottom: 4px; font-weight: 500; }
+.chapter-institute { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; font-weight: 400; }
+
+.header-cta { margin: 0 0 40px; }
+.prompt-link { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; background: var(--navy); color: var(--white); text-decoration: none; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: 1px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; transition: background 0.2s ease; }
+.prompt-link:hover { background: var(--blue); }
+.prompt-link .arrow { display: inline-block; transition: transform 0.2s ease; }
+.prompt-link:hover .arrow { transform: translateX(3px); }
+
+.opener { margin: 32px 0 48px; }
+.opener p { font-size: 17px; color: var(--text-primary); margin-bottom: 18px; line-height: 1.75; }
+.opener p:last-child { font-style: italic; color: var(--text-secondary); }
+
+h2 { font-size: 24px; font-weight: 700; line-height: 1.25; color: var(--text-primary); margin: 56px 0 8px; letter-spacing: -0.3px; }
+.section-number { font-size: 13px; font-weight: 600; color: var(--blue); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.5px; margin-top: 56px; margin-bottom: 4px; }
+.section-number + h2 { margin-top: 4px; }
+h3 { font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 36px 0 12px; }
+
+p { font-size: 16px; color: var(--text-secondary); margin-bottom: 16px; }
+p strong { color: var(--text-primary); font-weight: 600; }
+ul { margin: 8px 0 16px 24px; color: var(--text-secondary); font-size: 16px; }
+li { margin-bottom: 6px; }
+
+code { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text-primary); }
+
+.divider { height: 1px; background: var(--border); margin: 40px 0; }
+
+.insight { border-left: 3px solid var(--blue); padding: 18px 22px; background: rgba(40,123,232,0.04); border-radius: 0 8px 8px 0; margin: 32px 0; }
+.insight-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+.insight p { font-size: 16px; color: var(--text-primary); margin: 0; line-height: 1.65; font-weight: 500; }
+
+.activity { border-left: 3px solid var(--magenta); padding: 18px 22px; background: rgba(209,69,139,0.04); border-radius: 0 8px 8px 0; margin: 28px 0; }
+.activity-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--magenta); margin-bottom: 6px; }
+.activity h4 { font-size: 15px; font-weight: 600; color: var(--text-primary); margin: 0 0 6px; }
+.activity p { font-size: 14.5px; color: var(--text-secondary); margin: 0; line-height: 1.6; }
+.activity p + p { margin-top: 6px; }
+.activity a { color: var(--magenta); text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(209,69,139,0.35); }
+.activity a:hover { border-bottom-color: var(--magenta); }
+
+.scenario-flags { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 4px; }
+.flag-pill { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 4px; letter-spacing: 0.4px; }
+.flag-mint { background: rgba(111, 242, 193, 0.18); color: #0a7a52; border: 1px solid rgba(111, 242, 193, 0.5); }
+.flag-yellow { background: rgba(232, 178, 40, 0.15); color: #8a5a00; border: 1px solid rgba(232, 178, 40, 0.45); }
+.flag-magenta { background: rgba(209, 69, 139, 0.10); color: #a01e5f; border: 1px solid rgba(209, 69, 139, 0.45); }
+
+.up-next { border-top: 2px solid var(--navy); padding-top: 32px; margin-top: 64px; }
+.up-next-label { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+.up-next h3 { font-size: 20px; font-weight: 700; color: var(--text-primary); margin: 0 0 12px; }
+.up-next p { font-size: 15px; color: var(--text-secondary); margin: 0; }
+
+.appendix { margin-top: 72px; padding-top: 40px; border-top: 2px solid var(--border); }
+.appendix-label { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+.appendix h2 { margin: 8px 0 16px; font-size: 24px; }
+.appendix-instructions { font-size: 15px; color: var(--text-secondary); margin: 16px 0 20px; line-height: 1.7; }
+.appendix-prompt-wrap { position: relative; }
+.appendix-copy-btn {
+  position: absolute; top: 14px; right: 14px;
+  font-size: 12px; background: var(--blue); border: 1px solid var(--blue);
+  color: var(--white); padding: 7px 14px; border-radius: 6px;
+  cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 600;
+  transition: all 0.15s; z-index: 2;
+}
+.appendix-copy-btn:hover { background: #1a6fd8; border-color: #1a6fd8; }
+.appendix-copy-btn.copied { background: var(--mint); color: var(--navy); border-color: var(--mint); }
+.appendix-prompt { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 32px; font-size: 13px; color: var(--text-secondary); font-family: 'JetBrains Mono', monospace; line-height: 1.75; white-space: pre-wrap; overflow-x: auto; }
+
+.footer-note { background: var(--surface); border-radius: 10px; padding: 18px 24px; margin: 56px 0 0; color: var(--text-muted); font-size: 13px; text-align: center; }
+
+/* Tablet */
+@media (max-width: 760px) {
+  .main { padding: 44px 24px 68px; }
+  h2 { margin-top: 44px; }
+  .section-number { margin-top: 44px; }
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  .main { padding: 28px 16px 56px; }
+
+  h1 { font-size: 26px; letter-spacing: -0.3px; }
+  h2 { font-size: 20px; margin: 36px 0 8px; }
+  h3 { font-size: 16px; margin: 24px 0 10px; }
+  .opener p { font-size: 16px; line-height: 1.7; }
+  p, ul, ol { font-size: 15px; line-height: 1.65; }
+  .insight p, .activity p { font-size: 14.5px; }
+
+  .book-label { font-size: 10px; letter-spacing: 1.4px; margin-bottom: 8px; }
+  .chapter-sub { font-size: 14px; }
+  .chapter-institute { font-size: 12px; margin-bottom: 18px; }
+
+  .section-number { margin-top: 36px; font-size: 12px; }
+  .section-number + h2 { margin-top: 4px; }
+
+  .header-cta { margin: 0 0 32px; }
+  .prompt-link { padding: 9px 14px; font-size: 11px; letter-spacing: 0.8px; }
+
+  .insight, .activity { padding: 14px 16px; margin: 24px 0; }
+
+  .scenario-flags { gap: 6px; margin: 12px 0 6px; }
+  .flag-pill { font-size: 10.5px; padding: 3px 8px; letter-spacing: 0.3px; }
+
+  .up-next { padding-top: 24px; margin-top: 48px; }
+  .up-next h3 { font-size: 18px; }
+  .up-next p { font-size: 14.5px; }
+
+  .appendix { margin-top: 48px; padding-top: 28px; }
+  .appendix h2 { font-size: 20px; }
+  .appendix-instructions { font-size: 14px; margin: 12px 0 16px; }
+  .appendix-prompt-wrap { display: flex; flex-direction: column; }
+  .appendix-copy-btn { position: static; align-self: flex-end; margin-bottom: 8px; padding: 7px 14px; font-size: 11px; }
+  .appendix-prompt { padding: 16px 14px; font-size: 11.5px; line-height: 1.65; border-radius: 8px; }
+
+  .footer-note { padding: 14px 18px; margin: 40px 0 0; font-size: 12px; }
+}
+
+/* Print / PDF */
+@page { margin: 0; size: A4; }
+@media print {
+  html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .main { max-width: none; padding: 16mm 14mm; }
+  .header-cta, .appendix-copy-btn, .appendix-instructions { display: none !important; }
+  .appendix { margin-top: 32px; padding-top: 20px; }
+  .appendix h2 { margin: 4px 0 12px; }
+  .insight, .activity, .up-next { break-inside: avoid; page-break-inside: avoid; }
+  h2, h3 { break-after: avoid; page-break-after: avoid; }
+  .appendix-prompt { font-size: 11px; line-height: 1.6; padding: 18px 22px; }
+  a { color: inherit; text-decoration: none; }
+}
+/* Shared prototype header (matches mission/challenge pages) */
+.tb-header { position: sticky; top: 0; z-index: 50; background: var(--white); border-bottom: 1px solid var(--border); }
+.tb-header-inner { max-width: 1200px; margin: 0 auto; height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 24px; font-size: 14px; }
+.tb-logo { font-size: 18px; font-weight: 700; color: var(--blue); text-decoration: none; margin-right: 12px; letter-spacing: -0.2px; }
+.tb-crumb { color: var(--text-muted); text-decoration: none; font-weight: 600; }
+.tb-crumb:hover { color: var(--blue); }
+.tb-crumb-current { color: var(--text-primary); font-weight: 600; }
+.tb-sep { color: #cbd2e0; }
+
+/* AI Buddy floating icon + panel (matches mission page) */
+.tb-fab { position: fixed; bottom: 24px; right: 24px; z-index: 60; width: 56px; height: 56px; border: none; border-radius: 9999px; background: var(--navy); box-shadow: 0 8px 24px rgba(0,0,0,.18); cursor: pointer; display: grid; place-items: center; transition: transform .15s ease; }
+.tb-fab:hover { transform: scale(1.05); }
+.tb-fab img { width: 32px; height: 32px; object-fit: contain; }
+@media (min-width: 1024px) { .tb-fab { bottom: 80px; right: 96px; } }
+.tb-panel { position: fixed; top: 0; right: 0; z-index: 60; height: 100%; width: 100%; max-width: 28rem; background: #fff; border-left: 1px solid var(--border); box-shadow: -8px 0 40px rgba(0,0,0,.15); transform: translateX(100%); transition: transform .3s ease; display: flex; flex-direction: column; }
+.tb-panel.open { transform: translateX(0); }
+.tb-panel-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.tb-panel-avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9999px; background: var(--navy); flex-shrink: 0; }
+.tb-panel-avatar img { width: 20px; height: 20px; object-fit: contain; }
+.tb-panel-title { flex: 1; }
+.tb-panel-name { font-weight: 600; line-height: 1.2; }
+.tb-panel-status { font-size: 12px; color: #16a34a; }
+.tb-icon-btn { width: 32px; height: 32px; display: grid; place-items: center; border: none; background: none; border-radius: 8px; color: var(--text-muted); cursor: pointer; }
+.tb-icon-btn:hover { background: #f1f3f8; }
+.tb-panel-body { flex: 1; overflow-y: auto; background: var(--surface); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.tb-msg { background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 1px 2px rgba(0,0,0,.06); font-size: 14px; color: var(--text-secondary); }
+.tb-msg strong { color: var(--text-primary); }
+.tb-panel-input { border-top: 1px solid var(--border); padding: 12px; display: flex; gap: 10px; align-items: center; }
+.tb-panel-input input { flex: 1; border: 1px solid var(--border); border-radius: 16px; padding: 10px 14px; font-size: 14px; outline: none; font-family: inherit; }
+.tb-send { width: 36px; height: 36px; border: none; border-radius: 9999px; background: var(--blue); color: #fff; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<header class="tb-header">
+  <div class="tb-header-inner">
+    <a href="home.html" class="tb-logo">AI Officer</a>
+    <a href="home.html" class="tb-crumb">AI Officer</a>
+    <span class="tb-sep">&rsaquo;</span>
+    <a href="mission.html" class="tb-crumb">AI Program Planning</a>
+    <span class="tb-sep">&rsaquo;</span>
+    <span class="tb-crumb-current">Textbook</span>
+  </div>
+</header>
+<div class="main">
+
+  <div class="book-label">Agentic AI for Business &middot; Mission 1</div>
+  <h1>Mission 1: AI Program Planning</h1>
+  <div class="chapter-sub">Mission 1 of 6</div>
+  <div class="chapter-institute">AI Officer Institute &middot; Dave Hajdu</div>
+
+  
+
+  <div class="opener">
+    <p>She was one of the best people in the room with AI. She had spent months getting serious about it: refining her prompts, learning what worked, building a personal library of approaches that saved her real time every week. When she asked AI to draft a proposal, the output was tight. When she asked it to summarize a report, it landed on the first try. The tool was fast. She was faster because of it. By any honest measure, she was good at this.</p>
+    <p>Then her company asked her to lead their AI initiative. The mandate was clear enough: get the team using AI, show results, report back in ninety days. She started where she always started, with the tools. She shared the prompts that worked for her. She ran a lunch-and-learn. She sent around a list of use cases. People nodded. A few tried things. Nothing stuck. The ninety days came and went. The report back was thin.</p>
+    <p>It was not that her team was resistant. Most of them tried AI at least once during that window. But there was no structure to what they were trying. No shared problem they were solving. No way to know whether what they built was worth keeping. Each person experimented in isolation and then returned to their usual work. The tools were available. Leadership was absent.</p>
+    <p>She was excellent at the first skill: using AI to do her own work faster. The second skill, leading an AI program for her team, was something she had never been asked to develop. Nobody had taught her how to define a problem that AI could solve, how to choose the right type of program, how to set a goal she could actually track. She had been promoted into a new role without a map.</p>
+    <p>This is the gap most organizations have right now. They have people who can use AI. They are short on people who can lead it. The difference between the two is not talent or enthusiasm. It is a set of specific skills that can be learned, practiced, and applied. That is the gap this mission closes.</p>
+  </div>
+
+  <div class="section-number">1.1</div>
+  <h2>The Question Every Leader Will Be Asked</h2>
+
+  <h3>Two Years From Now</h3>
+  <p>In two years, every leader with responsibility for a team will face the same question. It will come from a board member, a CEO, a client, or a direct report, and it will be some version of this: what did your team actually build with AI? Not which tools did you explore. Not how many people attended a workshop. Not whether you have a policy. What did you build, what did it do, and how do you know?</p>
+  <p>The leaders who answer that question well will have done something the majority of their peers have not: they will have run an AI program, not just an AI experiment. They will have named a specific problem, built something to address it, measured whether it worked, and carried the discipline into the next program. That record of deliberate, documented work is what separates the people who run the next decade from the people who spend it catching up.</p>
+  <p>The word "program" matters here. A program has a defined problem, a chosen tool type, a success measure, and a deployment plan. An experiment has a vague intention and a hope. Most AI activity happening inside organizations right now is the second thing. The organizations that are pulling ahead are the ones where someone had the discipline to turn an experiment into a program. That discipline is learnable. This mission teaches it.</p>
+
+  <h3>The Opportunity in Front of You</h3>
+  <p>Here is the encouraging part: the bar is lower than it looks. Because most organizations are still in the experimentation phase, the leaders who can articulate a clear AI program stand out immediately. They are the minority. A written problem statement, a typed-out FAST goal, a named workflow, and a documented plan already put you in a category that most of your peers have not reached.</p>
+  <p>Today, by the end of this mission, you will have exactly that: a written answer to the question every leader will be asked. You will leave with your name on a document that describes a real problem on your team, the type of AI program best suited to address it, a measurable goal you can defend, and a deployment plan tied to a real date. That document is not a slide. It is a program brief, and it is the foundation everything else in this series builds on.</p>
+
+  <div class="section-number">1.2</div>
+  <h2>Using AI Is One Skill. Leading AI Is Another.</h2>
+
+  <h3>The 95% Problem</h3>
+  <p>Research from MIT Sloan found that approximately 95% of AI initiatives generate no measurable return on investment. That number is striking, and it is worth pausing on what it actually means. It does not mean that AI tools do not work. The tools are getting better every quarter, sometimes every week. It does not mean the people using them are not smart or motivated. Many of the organizations in that 95% have capable, engaged teams. What the number means is that having good tools and willing people is not sufficient. Something else is missing.</p>
+  <p>What is missing, in the overwhelming majority of cases, is someone who led the program. Not someone who approved it, not someone who funded it, not someone who announced it at an all-hands meeting. Someone who sat down and asked: what specific problem are we solving, who feels it, what does it actually cost us, and how will we know six months from now whether we solved it? That conversation, and the written plan it produces, is what separates the 5% from the 95%. The tools are not the gap. Leadership is the gap.</p>
+
+  <h3>The Other 50%</h3>
+  <p>Using AI well means knowing how to write a prompt that produces good output. It means developing an intuition for when to push further and when to accept what the model returns. It means building a personal library of approaches and refining them over time. That skill is real, it is valuable, and it is increasingly widespread. The problem is that it does not transfer directly to leading a team's AI program.</p>
+  <p>Leading AI requires three additional things. The first is the ability to define a workflow: a repeating sequence of steps that the team does to accomplish something, documented clearly enough that someone else could follow it. The second is the ability to identify the information that AI needs to do that workflow well, and to find or organize that information before the build begins. The third is the ability to write instructions, not just prompts, that are specific enough to produce consistent output regardless of who runs the tool. Workflows, information, instructions. These are the three craft skills that run through every mission in this series, and they are the reason a great AI user does not automatically become a great AI leader.</p>
+
+  <div class="activity">
+    <div class="activity-label">Warmup &middot; Your Perfect AI Teammate</div>
+    <h4>Imagine the teammate that makes your job accelerate</h4>
+    <p>Open the <a href="#prompt">Session Appendix</a> at the end of this page. Copy the AI Buddy prompt into a fresh Claude, ChatGPT, or Gemini chat. Before anything else, spend two minutes writing in your workbook: if you could have a perfect AI teammate sitting beside you every day, what would it do? What would it take off your plate entirely? What would it do faster, better, or more consistently than the current process? Write freely for two minutes, then share what you wrote with your AI Buddy and continue the conversation there.</p>
+  </div>
+
+  <div class="section-number">1.3</div>
+  <h2>The Four Outcomes</h2>
+
+  <h3>Every AI Program Drives One of These</h3>
+  <p>Every worthwhile AI program on a business team drives one of four outcomes. The first is revenue: the program helps the team win more customers, keep existing customers longer, or grow revenue from the customers it already has. The second is people: the program develops the team's capabilities, raises individual performance, or shortens the time it takes a new hire to become fully productive. The third is operations: the program reduces the time, cost, or error rate of a process that runs repeatedly inside the organization. The fourth is innovation: the program creates capacity for work that the team did not previously have time to do, opening up new possibilities that were previously out of reach.</p>
+  <p>These four categories are not exhaustive in a philosophical sense. But they are exhaustive in a practical one. Every AI program worth building touches at least one of them. The categories also serve as a forcing function: when a leader cannot name which of the four outcomes their program drives, it is a signal that the program is not yet clear enough to build. The outcome is not a label to attach after the fact. It is the lens through which the whole program is designed from the start.</p>
+
+  <h3>Reading Your Roadmap</h3>
+  <p>A roadmap is not a list of tools you want to try. It is a structured set of AI programs, each one mapped to a specific outcome, each one planned well enough to execute. When you look at the list of AI opportunities on your team through the lens of the four outcomes, two things happen. First, you immediately see which opportunities are real programs and which are still vague ideas. Real programs have a named outcome. Vague ideas do not. Second, you begin to see the shape of your team's overall AI strategy: which outcome area you are investing in most heavily, and which areas you are neglecting.</p>
+  <p>The roadmap you build in today's activities will be organized around these four outcomes. Each opportunity you identify will be tagged to one of them. When you finish, you will be able to look at your list and say: here is where we are going to grow revenue with AI, here is how we are going to develop our people, here is the operational inefficiency we are going to address, and here is the new work we want to create space for. That is a strategy. It is also a defense against the 95%.</p>
+
+  <div class="insight">
+    <div class="insight-label">Key Insight</div>
+    <p>Every AI program on your team drives one of four outcomes. If you cannot name which one, the program is not ready to build.</p>
+  </div>
+
+  <div class="section-number">1.4</div>
+  <h2>Three Types of AI Programs</h2>
+
+  <h3>Packaged AI</h3>
+  <p>A packaged AI tool is a well-designed prompt with enough context baked in that anyone on your team can run it and get a consistent, useful result without any setup. The person running it does not need to understand how AI works. They do not need to re-explain the context every time. They open the tool, enter their input, and get the output. The expertise is encoded in the instructions, not carried in the person's head. Packaged AI is where most programs should start. It is the fastest to build, the easiest to hand off, and the most forgiving when something goes wrong. It is also the foundation that the more complex program types are built on.</p>
+
+  <h3>Automated Workflow</h3>
+  <p>An automated workflow is a connected sequence of steps that runs without requiring a person to manually execute each one. Something triggers the workflow: a form submission, an incoming email, a scheduled time. The trigger fires, and the steps run in order. AI handles the logic and language in the middle: drafting, classifying, summarizing, extracting. The output lands somewhere useful: a spreadsheet row, a sent email, a filed document. Humans stay in the loop at the points where judgment is genuinely needed, but the routine mechanical work is handled by the system. Building an automated workflow is the subject of Mission 3, and it requires having a well-designed packaged AI step at its center.</p>
+
+  <h3>Agentic Workflow</h3>
+  <p>An agentic workflow is a more advanced program type where AI acts on behalf of the team, makes decisions within defined boundaries, and knows when to escalate to a human without being asked. Agentic programs are built on top of documented, proven workflows. They require the team to have already mastered the basics: the workflow is understood, the data is clean, the instructions are specific, and the edge cases are known. Jumping to agentic programs before this foundation is in place is one of the most common ways organizations end up in the 95%. Missions 4 and 5 address agentic workflows in detail. For now, the important thing is to understand that they represent the third stage of maturity, not the starting point.</p>
+
+  <div class="insight">
+    <div class="insight-label">Key Insight</div>
+    <p>Name the type before you build. The teams that try to start with agents before mastering the basics end up in the 95%.</p>
+  </div>
+
+  <div class="activity">
+    <div class="activity-label">Activity 1.1 &middot; Map Your Team's AI Opportunities</div>
+    <h4>Expand the teammate idea into a full roadmap</h4>
+    <p>Return to your AI Buddy chat and type <strong>I'm Ready!</strong> to begin Activity 1. Your AI Buddy will take the perfect teammate you described in the warmup and help you expand it into a full map of AI opportunities across your team. By the end, you will have at least five workflows named, described, and tagged to the Four Outcomes. That list is your first draft roadmap.</p>
+  </div>
+
+  <div class="activity">
+    <div class="activity-label">Activity 1.2 &middot; Categorize and Pick One</div>
+    <h4>Label each opportunity by type and difficulty, then commit to one</h4>
+    <p>Type <strong>I'm Ready!</strong> in your AI Buddy chat to begin Activity 2. Your AI Buddy will walk you through each opportunity on your roadmap and help you label it by Program Type (Packaged AI, Automated Workflow, or Agentic Workflow) and by Difficulty (Easy, Medium, Hard). Then you will pick one workflow to develop across Missions 2 through 6. This is a real commitment. Your AI Buddy will ask you to pick the one that makes you a little uncomfortable, not the easiest or the most impressive.</p>
+  </div>
+
+  <div class="section-number">1.5</div>
+  <h2>The 5D Framework</h2>
+
+  <h3>Define, Discover, Design, Determine, Deploy</h3>
+  <p>The 5D Framework is the planning pattern used for every AI program in this series. Each D represents a phase of the work: Define the problem, Discover what AI needs, Design the program, Determine success, Deploy the program. The framework is not a checklist to complete once and file away. It is a sequence of decisions that, made in the right order, produce a program that is clear enough to build, specific enough to measure, and durable enough to survive the first few weeks of real use. Every mission in this series returns to the 5Ds in some form. Learning the pattern once means you can apply it to any program you plan from here forward.</p>
+
+  <h3>Define the Problem First</h3>
+  <p>Define is the most important phase, and the one most commonly skipped. When a team jumps directly to tool selection before defining the problem, they often build something that works perfectly and solves nothing, because nobody agreed on what the problem was. The Define phase forces a team to answer four specific questions: Who feels the pain? Not "the company" or "the department," but a specific person in a specific role doing a specific task. What does it cost specifically: in time, in money, in error rate, in missed opportunity? Why is now the right time to address it? What does success look like in terms that a skeptical observer could verify? If you cannot describe the problem without mentioning a tool, you are not ready to build.</p>
+
+  <h3>Discover What AI Needs</h3>
+  <p>Once the problem is defined, the Discover phase asks: what information does AI need to do this job well, and where does that information live right now? This step is where most AI programs encounter their first real obstacle. The data exists, but it is distributed across five systems. The knowledge exists, but it lives in one person's head and has never been written down. The templates exist, but they are inconsistent and outdated. Discover reveals the real constraint: not whether AI can do the task, but whether the information AI needs is organized well enough to use. That revelation, before the build begins, is worth everything it costs. In your Brief, this phase becomes the Datasources Needed section.</p>
+
+  <h3>Design the Program</h3>
+  <p>Design is where the workflow takes shape. You map the job end to end: every step in order, from the trigger that starts it to the output that ends it. Then you decide where AI does the work and where a person stays in the loop. The goal is a diagram and a documented workflow that someone else could read and follow without asking you to explain it. This is the phase that turns a defined problem into a plan you can actually build. In your Brief, it becomes the Diagram and Documented Workflow section.</p>
+
+  <h3>Determine Success</h3>
+  <p>Determine sets the measure before the build, not after it. You name the number that will tell you whether the program worked: time saved, cost reduced, quality improved, or speed increased. A program without a success measure cannot be defended and cannot be improved, because nobody agreed on what better looks like. This is the phase that produces your FAST goal, the subject of the next section. In your Brief, it becomes the ROI Determined section. Set the number now, while you are being honest, not later, when you are hoping.</p>
+
+  <h3>Deploy the Program</h3>
+  <p>Deploy is the phase most plans never reach. You roll the program out to the people who will use it, show them how it works, and build a simple way to collect what breaks and what helps. Deployment is not a launch announcement. It is the first seven days of real use, with a named first action and a specific person you will talk to. In your Brief, it becomes the Deployment Plan section, and it is what turns a document into a program that is actually running.</p>
+
+  <div class="insight">
+    <div class="insight-label">Key Insight</div>
+    <p>Define the problem before you touch a tool. The problem statement and FAST goal are the foundation every mission from here builds on.</p>
+  </div>
+
+  <div class="section-number">1.6</div>
+  <h2>Setting a FAST Goal</h2>
+
+  <h3>Why SMART Goals Were Built for a Slow World</h3>
+  <p>SMART goals were designed for environments where the pace of change was slow enough that an annual planning cycle made sense. A goal set in January would still be the right goal in December. AI tools do not work that way. The capabilities of the tools you are building on today will look meaningfully different in six months. A goal calibrated to those capabilities in January may be far too conservative by March and need to be revised, or it may have been based on a tool that no longer works the way it did when the goal was set. Annual goals cannot keep pace with that rate of change. FAST goals can.</p>
+  <p>FAST stands for Frequently discussed, Ambitious, Specific, and Transparent. Frequently discussed means the goal is reviewed at least weekly, not archived until the end of the year. Ambitious means it sets a target that pushes the team beyond what feels comfortable, not one that they could achieve without the program. Specific means it contains a real number: time saved, cost reduced, quality improved, speed increased. Transparent means it is visible to the team, not just to the leader. A FAST goal that meets all four criteria is one that the team can orient around every week. That is the kind of goal that keeps a program alive past the first month.</p>
+
+  <h3>Four Ways AI Creates ROI</h3>
+  <p>Return on investment from an AI program comes through four channels. Time saved: the workflow now takes thirty minutes instead of four hours, and the person doing it can redirect that three and a half hours to higher-value work. Cost reduced: the program eliminates a step that previously required outside help, or it reduces the error rate enough that rework costs drop. Quality improved: the output is more consistent, more accurate, or more polished than the manual version, which affects downstream outcomes like customer satisfaction or conversion rate. Speed increased: the cycle time for a decision, a deliverable, or a customer response drops enough to create a competitive advantage. Any one of these is a legitimate foundation for a FAST goal. The best goals name more than one.</p>
+
+  <div class="activity">
+    <div class="activity-label">Activity 1.3 &middot; Write Your Problem Statement and FAST Goal</div>
+    <h4>Four lines, one problem, one real number, two sentences</h4>
+    <p>Type <strong>I'm Ready!</strong> in your AI Buddy chat to begin Activity 3. Your AI Buddy will ask you four questions, write the four-line problem statement, and pressure-test it by roleplaying a skeptical CFO. Then it will help you set a FAST goal with a baseline, a target, and the ROI in real numbers. The goal of this activity is not comfort. It is commitment.</p>
+  </div>
+
+  <div class="section-number">1.7</div>
+  <h2>Your AI Program Brief</h2>
+
+  <h3>Five Sections, One File</h3>
+  <p>The 5Ds AI Program Brief is a single document that contains everything a new stakeholder would need to understand your AI program without a meeting. It is structured around the five Ds: Definition of the Problem, Datasources Needed, Diagram and Documented Workflow, ROI Determined, and Deployment Plan. Each section is built from your actual words and numbers from Activities 1 through 3. The output is a clean, self-contained HTML file you can save, share, and bring to every mission that follows.</p>
+  <p>The reason this document matters is practical. Good thinking dies when it is spread across five separate notes, three emails, and a whiteboard photo from last Tuesday. A brief is the container that keeps everything together and makes it shareable. When your manager asks what you are working on with AI, you send the brief. When a colleague wants to understand the program, you share the brief. When you come back to this work after two weeks away, the brief is what gets you back to speed in five minutes instead of fifty.</p>
+
+  <h3>The File You Carry Forward</h3>
+  <p>Every subsequent mission in this series assumes you have a brief. Mission 2 will ask you to bring it. Mission 3 will build on the workflow you named in it. Missions 4 and 5 will use the problem statement and FAST goal to evaluate what you are building. The brief is not a deliverable you complete once and file. It is a living document that gets updated as the program evolves. The problem statement might sharpen after you see what the data actually looks like in Mission 2. The FAST goal might become more ambitious after you see what packaged AI can actually do. The brief is the thread that connects all six missions into a single coherent program.</p>
+
+  <div class="insight">
+    <div class="insight-label">Key Insight</div>
+    <p>Most people on your team are still in the "we should do something with AI" conversation. A Brief is what moves you past that.</p>
+  </div>
+
+  <div class="activity">
+    <div class="activity-label">Activity 1.4 &middot; Build Your 5Ds AI Program Brief</div>
+    <h4>Five sections assembled from everything you built today</h4>
+    <p>Type <strong>I'm Ready!</strong> in your AI Buddy chat to begin Activity 4. Your AI Buddy will walk through each of the five 5Ds sections, propose content from your earlier activities, and ask you to confirm or adjust before moving on. At the end, it will assemble the full document as an HTML file. Save it as: <strong>program-brief.html</strong>. This is the most important thing you build today. Bring it to Mission 2.</p>
+  </div>
+
+  <div class="up-next">
+    <div class="up-next-label">Mission 2 of 6 &middot; What's Next</div>
+    <h3>From Plan to Prototype</h3>
+    <p>You have a Brief, a selected workflow, a problem statement, and a FAST goal. Mission 2 takes that Brief and builds the first working prototype: a packaged prompt that delivers consistent results and that someone else on your team could run without asking you. The Brief is the most important thing you built today. Bring it.</p>
+  </div>
+
+  
+
+  <div class="footer-note">
+    A01 textbook &middot; Agentic AI for Business &middot; Mission 1 of 6 &middot; AI Officer Institute &middot; Dave Hajdu
+  </div>
+
+</div>
+
+<!-- AI Buddy floating icon + panel (same as other prototype pages) -->
+<button id="buddyFab" class="tb-fab" title="AI Buddy">
+  <img src="assets/buddy-icon.png" alt="AI Buddy" />
+</button>
+<aside id="buddyPanel" class="tb-panel">
+  <div class="tb-panel-head">
+    <span class="tb-panel-avatar"><img src="assets/buddy-icon.png" alt="AI Buddy" /></span>
+    <div class="tb-panel-title">
+      <div class="tb-panel-name">AI Buddy</div>
+      <div class="tb-panel-status">&#9679; Online &middot; coaching you</div>
+    </div>
+    <button id="buddyClose" class="tb-icon-btn" title="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="tb-panel-body">
+    <div class="tb-msg">
+      <strong>Reading the Mission 1 textbook 📖</strong><br />
+      Ask me anything about the 5Ds, your AI Program Brief, or how to apply this to your team.
+    </div>
+  </div>
+  <div class="tb-panel-input">
+    <input placeholder="Ask Buddy anything…" />
+    <button class="tb-send" title="Send">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+  </div>
+</aside>
+
+<script>
+  (function () {
+    var fab = document.getElementById('buddyFab');
+    var panel = document.getElementById('buddyPanel');
+    fab.addEventListener('click', function () { panel.classList.add('open'); fab.style.display = 'none'; });
+    document.getElementById('buddyClose').addEventListener('click', function () { panel.classList.remove('open'); fab.style.display = ''; });
+  })();
+</script>
+
+</body>
+</html>

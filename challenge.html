@@ -1,8 +1,14 @@
 <!doctype html>
 <!--
   PROTOTYPE — throwaway. Challenge page (real content from :3000 — "Complete Your AI Program Brief").
-  Chat + ACTIVITIES sidebar styled to match the current FE. The focus icon (top-right) navigates
-  back to the mission page and auto-opens the AI Buddy there. Open directly in a browser.
+  Chat + ACTIVITIES sidebar styled to match the current FE. The focus icon navigates back to the
+  mission page and auto-opens the AI Buddy there. Open directly in a browser.
+
+  Layout:
+   - Desktop (lg+): title full-width on top, then a row [ chat | ACTIVITIES sidebar on the right ].
+     Focus icon sits in the gap to the left of the sidebar.
+   - Mobile: fixed top block (breadcrumb + title + collapsible ACTIVITIES); only the chat scrolls,
+     with the input pinned to the bottom. Focus icon moves to the top-right next to the title.
 -->
 <html lang="en">
 <head>
@@ -22,10 +28,10 @@
   </script>
   <style> body { color: #0D0F12; } </style>
 </head>
-<body class="bg-white antialiased lg:flex lg:h-screen lg:flex-col">
+<body class="flex h-screen flex-col bg-white antialiased">
 
-  <!-- ============ TOP BAR (breadcrumb) ============ -->
-  <header class="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-neutral-200 px-4 py-3 text-sm sm:px-6 lg:h-14 lg:shrink-0 lg:flex-nowrap lg:gap-3 lg:py-0">
+  <!-- ============ TOP BAR (breadcrumb) — pinned ============ -->
+  <header class="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-neutral-200 px-4 py-3 text-sm sm:px-6 lg:h-14 lg:flex-nowrap lg:gap-3 lg:py-0">
     <a href="home.html" class="font-semibold text-cmute hover:text-cblue">AI Officer</a>
     <span class="text-neutral-300">›</span>
     <a href="mission.html" class="font-semibold text-cmute hover:text-cblue">AI Program Planning</a>
@@ -33,19 +39,23 @@
     <span class="font-semibold text-cink">Challenge 1: Complete Your AI Program Brief</span>
   </header>
 
-  <!-- title (full width) -->
-  <div class="px-6 pt-6 sm:px-8 lg:shrink-0">
+  <!-- title (full width) — pinned. Focus icon shows top-right on mobile only. -->
+  <div class="flex shrink-0 items-start justify-between gap-3 px-6 pt-4 sm:px-8 lg:pt-6">
     <h1 class="text-2xl font-semibold">Complete Your AI Program Brief</h1>
+    <button id="focusBtnMobile" title="Focus mode — back to mission"
+      class="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-neutral-300 text-neutral-600 hover:bg-neutral-50 lg:hidden">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
   </div>
 
-  <!-- ============ BODY: activities (above chat on mobile) + chat ============ -->
-  <div class="flex flex-col lg:min-h-0 lg:flex-1 lg:flex-row">
+  <!-- ============ BODY: activities (top on mobile) + chat ============ -->
+  <div class="flex min-h-0 flex-1 flex-col lg:flex-row">
 
-    <!-- CHAT COLUMN -->
-    <section class="order-2 flex flex-col lg:order-none lg:min-w-0 lg:flex-1">
+    <!-- CHAT COLUMN (scrolls; input pinned to bottom) -->
+    <section class="order-2 flex min-h-0 flex-1 flex-col lg:order-none lg:min-w-0">
 
-      <!-- messages -->
-      <div id="chat" class="mx-auto w-full max-w-3xl space-y-6 px-8 py-6 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+      <!-- messages (scrollable) -->
+      <div id="chat" class="mx-auto w-full max-w-3xl flex-1 space-y-6 overflow-y-auto px-6 py-6 sm:px-8">
         <!-- user -->
         <div class="ml-auto max-w-[75%] rounded-2xl bg-cblue-tint px-4 py-2.5 text-[15px]">yes</div>
 
@@ -79,8 +89,8 @@
         </div>
       </div>
 
-      <!-- input -->
-      <div class="mx-auto w-full max-w-3xl px-8 pb-6 lg:shrink-0">
+      <!-- input (pinned to bottom of the chat column) -->
+      <div class="mx-auto w-full max-w-3xl shrink-0 px-6 pb-4 sm:px-8 lg:pb-6">
         <div class="flex items-center gap-3 rounded-2xl border border-neutral-300 px-5 py-3 shadow-sm">
           <button class="text-neutral-400 hover:text-neutral-600" title="Attach">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.5 12.5 21a5 5 0 0 1-7-7l8.5-8.5a3.5 3.5 0 0 1 5 5L10.5 19a2 2 0 0 1-3-3l8-8"/></svg>
@@ -96,23 +106,31 @@
       </div>
     </section>
 
-    <!-- ACTIVITIES SIDEBAR (timeline) -->
-    <aside class="order-1 w-full border-b border-neutral-200 px-5 py-5 lg:relative lg:order-none lg:w-80 lg:shrink-0 lg:border-b-0 lg:border-l">
-      <div class="flex items-center justify-between">
+    <!-- ACTIVITIES SIDEBAR (timeline). Collapsible dropdown on mobile; always open on desktop. -->
+    <aside class="order-1 w-full shrink-0 border-b border-neutral-200 lg:relative lg:order-none lg:w-80 lg:border-b-0 lg:border-l">
+      <!-- header (tap to toggle on mobile) -->
+      <div id="actToggle" class="flex cursor-pointer select-none items-center justify-between px-5 py-4 lg:cursor-default lg:py-5">
         <div class="flex items-center gap-2 font-semibold">
+          <!-- desktop-only focus icon, in the gap left of the sidebar -->
           <button id="focusBtn" title="Focus mode — back to mission"
-            class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-neutral-300 text-neutral-600 hover:bg-neutral-50 lg:absolute lg:-left-14 lg:top-5">
+            class="hidden shrink-0 place-items-center rounded-lg border border-neutral-300 text-neutral-600 hover:bg-neutral-50 lg:absolute lg:-left-14 lg:top-5 lg:grid lg:h-8 lg:w-8">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
           </button>
           <svg class="h-5 w-5 text-neutral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6.8C10.4 5.7 7.7 5.2 4.5 5.4V18c3.2-.2 5.9.3 7.5 1.4 1.6-1.1 4.3-1.6 7.5-1.4V5.4c-3.2-.2-5.9.3-7.5 1.4z"/><path d="M12 6.8V19.4"/></svg>
           ACTIVITIES
         </div>
-        <span class="text-sm font-semibold text-cblue">100%</span>
+        <div class="flex items-center gap-3">
+          <span class="text-sm font-semibold text-cblue">100%</span>
+          <svg id="actChevron" class="h-5 w-5 text-neutral-400 transition-transform lg:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
       </div>
 
-      <div class="relative mt-6">
-        <div class="absolute left-[11px] top-3 bottom-3 w-0.5 bg-green-200"></div>
-        <ul id="activityList" class="relative space-y-6 text-sm"></ul>
+      <!-- list (hidden by default on mobile, always shown on desktop) -->
+      <div id="actListWrap" class="hidden px-5 pb-5 lg:block">
+        <div class="relative mt-1 lg:mt-4">
+          <div class="absolute left-[11px] top-3 bottom-3 w-0.5 bg-green-200"></div>
+          <ul id="activityList" class="relative space-y-6 text-sm"></ul>
+        </div>
       </div>
     </aside>
   </div>
@@ -137,12 +155,24 @@
         ${a.done ? '<span class="shrink-0 rounded-full bg-green-50 px-2.5 py-0.5 text-xs font-semibold text-green-700">Done</span>' : ''}
       </li>`).join('');
 
+    // Mobile: ACTIVITIES header toggles the list (dropdown). No effect on desktop (lg:block wins).
+    const actToggle = document.getElementById('actToggle');
+    const actListWrap = document.getElementById('actListWrap');
+    const actChevron = document.getElementById('actChevron');
+    actToggle.addEventListener('click', () => {
+      if (window.matchMedia('(min-width: 1024px)').matches) return; // desktop: always open
+      const open = actListWrap.classList.toggle('hidden') === false;
+      actChevron.classList.toggle('rotate-180', open);
+    });
+
     // Focus mode icon → back to the mission page. On desktop the AI Buddy auto-opens there
     // (?buddy=1); on mobile it stays a floating icon (no auto-open).
-    document.getElementById('focusBtn').addEventListener('click', () => {
+    function goFocus() {
       const desktop = window.matchMedia('(min-width: 1024px)').matches;
       window.location.href = desktop ? 'mission.html?buddy=1' : 'mission.html';
-    });
+    }
+    document.getElementById('focusBtn').addEventListener('click', goFocus);
+    document.getElementById('focusBtnMobile').addEventListener('click', goFocus);
   </script>
 </body>
 </html>

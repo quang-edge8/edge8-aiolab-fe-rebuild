@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- PROTOTYPE artifact — "Complete Your AI Program Brief — Final Brief" (plain record). No behavior. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Complete Your AI Program Brief — Final Brief</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, sans-serif; background: #FFFFFF; color: #0A0A0A; line-height: 1.65; }
+  .doc { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  .score { display: inline-block; background: #F0FDF4; color: #16A34A; font-size: 12px;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 12px; border-radius: 6px; margin-bottom: 16px; }
+  h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+  h2 { font-size: 18px; font-weight: 700; margin: 28px 0 10px; padding-top: 20px; border-top: 1px solid #E5E5E5; }
+  h2:first-of-type { border-top: none; padding-top: 0; }
+  h3 { font-size: 14px; font-weight: 700; margin: 16px 0 6px; }
+  p, li { font-size: 15px; color: #333; margin-bottom: 8px; }
+  ol, ul { padding-left: 22px; }
+  .meta { color: #737373; font-size: 14px; margin-bottom: 4px; }
+  .lead { font-size: 15px; color: #444; font-style: italic; margin: 12px 0 20px; }
+  pre { background: #F5F5F5; border-radius: 8px; padding: 14px 16px; font-size: 13px;
+    overflow-x: auto; margin: 10px 0; white-space: pre; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <span class="score">Score: 91.0</span>
+  <h1>AI Program Brief</h1>
+  <p class="meta"><strong>Name:</strong> Quang Van</p>
+  <p class="meta"><strong>Team:</strong> 4-person contract engineering team (Lead Developer)</p>
+  <p class="meta"><strong>Date:</strong> July 20, 2026</p>
+  <p class="lead">"The brief turned an intention into a specification. A wish has no owner; a specification has your name on a Friday deadline."</p>
+
+  <h2>1. Define</h2>
+  <ol>
+    <li>Quang Van, the sole code reviewer on a 4-person contract engineering team with no backup, absorbs 20-25 PRs a week, 8-15 hours of review time before touching his own feature work.</li>
+    <li>This bottleneck costs $3,200/month: $2,000 in direct senior review time plus $1,200 in team-wide context-switch overhead from PR wait delays, not counting 3-4 shippable features a month lost to opportunity cost.</li>
+    <li>Team size grew from 2 to 4 developers six weeks ago without review capacity scaling, pushing Quang's review load from 25% to 40% of his working hours, right as a fresh refactor makes documentation easiest and AI tooling has matured enough to trust with full PR context.</li>
+    <li>Success means review time per PR drops from 25-45 minutes to 5-10 minutes, PR wait time drops from 2-4 hours to under 30 minutes, and the AI catches a meaningful issue in 60%+ of PRs with under 20% false positives.</li>
+  </ol>
+
+  <h2>2. Determine</h2>
+  <p><strong>FAST Goal:</strong> Reduce per-PR review time from 25-45 minutes to 5-10 minutes, a 70%+ cut, within 4 weeks, while dropping average PR wait time from 2-4 hours to under 30 minutes across the team.</p>
+  <p><strong>ROI:</strong> This reclaims roughly $3,200/month in direct review time and context-switch overhead, and frees up 8-15 hours of senior engineering time per week, enough capacity to ship 3-4 additional client-billable features a month.</p>
+
+  <h2>3. Data Map</h2>
+  <h3>Inputs (standing)</h3>
+  <ul>
+    <li>coding-standards.md — TypeScript style, naming, component patterns, Supabase query practices (~8 pages)</li>
+    <li>OWASP Top 10 checklist — 10 specific vulnerability patterns</li>
+    <li>Review criteria doc — 25-30 flagging rules with severity tiers (Critical/Warning/Suggestion), to be written this week</li>
+  </ul>
+  <h3>Provided each run</h3>
+  <ul>
+    <li>Full PR diff, all changed files, line by line</li>
+    <li>PR title, description, linked issue number(s)</li>
+    <li>File change history for the 3 most-changed files</li>
+    <li>Existing review comments already posted (to avoid duplicate flags)</li>
+  </ul>
+  <h3>Output</h3>
+  <ul>
+    <li>Structured PR comment: Summary, Flagged Issues (severity, file/line, rule cited), Positive Callouts, Final Verdict (Approve / Request Changes / Escalate to Human Review)</li>
+    <li>Internal audit log: timestamp, PR URL, issue count per severity, override/confirm outcome</li>
+  </ul>
+
+  <h2>4. Visual Workflow</h2>
+  <pre>Trigger --> Data In --> AI Step --> Action --> Log</pre>
+  <ul>
+    <li><strong>Trigger:</strong> Developer opens or updates a PR; GitHub fires a webhook (opened, synchronize, reopened) to the agent endpoint.</li>
+    <li><strong>Data In:</strong> Agent fetches the PR diff, title/body, linked issues, file history, and existing comments, plus loads standing context (coding-standards.md, OWASP checklist, review-criteria.md).</li>
+    <li><strong>AI Step:</strong> LLM summarizes the change, scans against every rule in the criteria doc, classifies violations by severity, flags 1-3 positive callouts, and runs a confidence check that auto-escalates anything touching undocumented architecture patterns.</li>
+    <li><strong>Action:</strong> Agent posts the structured 4-section comment (Summary, Flagged Issues, Positive Callouts, Verdict) to the GitHub PR; Quang reads it in 2-5 minutes and confirms or overrides the verdict.</li>
+    <li><strong>Log:</strong> Audit entry written to a Google Sheet — timestamp, PR URL, issue count by tier, verdict, plus the override reason when Quang disagrees.</li>
+  </ul>
+
+  <h2>5. Deployment Plan</h2>
+  <ol>
+    <li><strong>First action:</strong> Write review-criteria.md by Friday. Audit the last 20 closed PRs, pull out every non-style comment, categorize by type (security, logic, performance, architecture), and turn those real examples into 25-30 explicit flagging rules with severity labels.</li>
+    <li><strong>Who's told:</strong> Team lead gets a brief async Slack message on the plan, timeline, and what changes (a bot comment lands on every PR before Quang touches it). The 3 developers get a heads-up too, so the AI review isn't a surprise.</li>
+    <li><strong>Stop doing by hand:</strong> Manual first-pass scanning for known security anti-patterns (OWASP injection, broken auth, XSS). Those systematic checks move entirely to the AI; Quang keeps only the judgment calls.</li>
+  </ol>
+
+  <h2>6. Appendix: Roadmap &amp; Selection</h2>
+  <h3>Full Labeled Roadmap</h3>
+  <ol>
+    <li>Notification Triage — Automated Workflow — Medium</li>
+    <li>Code Review — Agentic Workflow — Medium</li>
+    <li>Standup Prep — Packaged AI — Easy</li>
+    <li>Bug Triage — Agentic Workflow — Hard</li>
+    <li>End-of-Day Write-up — Packaged AI — Easy</li>
+    <li>PR Author Communication — Packaged AI — Easy</li>
+  </ol>
+  <h3>Selection Rationale</h3>
+  <p>Quang chose Code Review over the three Easy wins because those would each only save 20-30 minutes a day and wouldn't unblock anyone else. Code Review saves 1.5-2 hours of his own time daily but, more importantly, unblocks 3-4 other developers waiting on his reviews — a 3-4x team-wide velocity gain versus his personal time savings alone. He named the discomfort honestly: he doesn't fully trust an AI to catch architecture-level judgment calls yet, so the plan scopes the AI to systematic checks while he keeps the judgment calls. In his words, it's "the one I'd regret not building."</p>
+</div>
+</body>
+</html>
